@@ -44,7 +44,7 @@ Three principles hold throughout:
 | 05 | Serving & the KV Cache | Build | [`labs/05-serving`](labs/05-serving) | ⚙⚙⚙ | GPU / CPU mock | ✅ Done |
 | 06 | Observability, Cost & Guardrails | Build | [`labs/06-observability`](labs/06-observability) | ⚙⚙ | CPU | ✅ Done |
 | 07 | Threat-Modeling an AI System | Break | [`labs/07-threat-model`](labs/07-threat-model) | ⚙ | CPU | ✅ Done |
-| 08 | Prompt Injection | Break | `labs/08-prompt-injection` | ⚙⚙ | CPU / API opt. | ⏳ Planned |
+| 08 | Prompt Injection | Break | [`labs/08-prompt-injection`](labs/08-prompt-injection) | ⚙⚙ | CPU | ✅ Done |
 | 09 | Memory Poisoning | Break | `labs/09-memory-poisoning` | ⚙⚙⚙ | CPU | ✅ Done |
 | 10 | Tool Abuse & MCP | Break | `labs/10-tool-abuse-mcp` | ⚙⚙ | CPU / mock | ⏳ Planned |
 | 11 | Supply-Chain Poisoning | Break | `labs/11-supply-chain-poisoning` | ⚙⚙⚙ | CPU | ⏳ Planned |
