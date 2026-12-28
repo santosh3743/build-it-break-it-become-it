@@ -1,0 +1,2 @@
+# Standard library only. Lab 11 loads Lab 01 (pipeline) and Lab 04 (bootstrap) from this repo.
+# pytest is optional: python tests/test_supply_chain.py runs without it.

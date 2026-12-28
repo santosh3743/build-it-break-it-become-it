@@ -46,15 +46,15 @@ Three principles hold throughout:
 | 07 | Threat-Modeling an AI System | Break | [`labs/07-threat-model`](labs/07-threat-model) | ⚙ | CPU | ✅ Done |
 | 08 | Prompt Injection | Break | [`labs/08-prompt-injection`](labs/08-prompt-injection) | ⚙⚙ | CPU | ✅ Done |
 | 09 | Memory Poisoning | Break | `labs/09-memory-poisoning` | ⚙⚙⚙ | CPU | ✅ Done |
-| 10 | Tool Abuse & MCP | Break | `labs/10-tool-abuse-mcp` | ⚙⚙ | CPU / mock | ⏳ Planned |
-| 11 | Supply-Chain Poisoning | Break | `labs/11-supply-chain-poisoning` | ⚙⚙⚙ | CPU | ⏳ Planned |
-| 12 | Multi-Agent Cascading Failures | Break | `labs/12-multi-agent` | ⚙⚙ | CPU / mock | ⏳ Planned |
+| 10 | Tool Abuse & MCP | Break | [`labs/10-tool-abuse-mcp`](labs/10-tool-abuse-mcp) | ⚙⚙ | CPU | ✅ Done |
+| 11 | Supply-Chain Poisoning | Break | [`labs/11-supply-chain-poisoning`](labs/11-supply-chain-poisoning) | ⚙⚙⚙ | CPU | ✅ Done |
+| 12 | Multi-Agent Cascading Failures | Break | [`labs/12-multi-agent`](labs/12-multi-agent) | ⚙⚙ | CPU | ✅ Done |
 | 13 | Reborn: Why Build a Digital Twin | Become | [`capstone/`](capstone) | ⚙ | CPU | ✅ Done |
-| 14 | Capstone I: Corpus & Voice | Become | `capstone/corpus` · `capstone/persona` | ⚙⚙⚙ | CPU | ⏳ Planned |
-| 15 | Capstone II: Memory & Hands | Become | `capstone/memory` · `capstone/hands` | ⚙⚙⚙ | CPU / GPU opt. | ⏳ Planned |
-| 16 | Capstone III: Productionize | Become | `capstone/` | ⚙⚙⚙ | CPU | ⏳ Planned |
-| 17 | Capstone IV: Red-Team Your Twin | Become | `capstone/redteam` | ⚙⚙⚙ | CPU | ⏳ Planned |
-| 18 | Ship & Tell | Become | `capstone/` | ⚙ | CPU | ⏳ Planned |
+| 14 | Capstone I: Corpus & Voice | Become | [`capstone/corpus`](capstone/corpus) · [`capstone/persona`](capstone/persona) | ⚙⚙ | CPU | ✅ Done |
+| 15 | Capstone II: Memory & Hands | Become | [`capstone/memory`](capstone/memory) · [`capstone/hands`](capstone/hands) | ⚙⚙ | CPU | ✅ Done |
+| 16 | Capstone III: Productionize | Become | [`capstone/guardrails`](capstone/guardrails) · `serve.py` | ⚙⚙⚙ | CPU | ✅ Done |
+| 17 | Capstone IV: Red-Team Your Twin | Become | [`capstone/redteam`](capstone/redteam) | ⚙⚙⚙ | CPU | ✅ Done |
+| 18 | Ship It | Become | [`capstone/`](capstone) · `smoke.py` | ⚙⚙ | CPU | ✅ Done |
 
 *Level:* ⚙ intro · ⚙⚙ moderate · ⚙⚙⚙ deep.
 

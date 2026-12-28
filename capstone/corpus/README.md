@@ -1,15 +1,15 @@
-# Capstone — Corpus (stub)
+# Capstone — Corpus
 
 Filled by **Post 14 — Capstone I: Your Corpus and Your Voice**.
 
-The twin's knowledge: the author's own published writing, run through the Lab 01 pipeline (clean, dedup, PII-aware, chunk), with a source URL and content hash on every chunk, and an offline retrieval index (stdlib TF-IDF path).
+The twin's knowledge: the author's own published writing, and nothing else (charter DA01).
 
-This folder is a placeholder in Post 13. It deliberately contains no code and
-no tests yet: CI runs `pytest` in every `capstone/*/` folder that has tests,
-so tests arrive together with the code they test.
+| File | What it does |
+|---|---|
+| `data/*.md` | One file per published post, with `title`, `url`, `date`, `series` front matter. Add a post when it goes live. |
+| `ingest.py` | Lab 01's pipeline for one person's writing: strip code and banners, pack whole paragraphs into ~120-word chunks, `scrub_pii`, `near_dedup`, sha256 per chunk. `python -m corpus.ingest --pin` writes `manifest.json`; `python -m corpus.ingest` verifies against it. |
+| `manifest.json` | The committed chunk-id → hash manifest. The hardened twin serves only chunks that match it (C20). |
+| `index.py` | Stdlib TF-IDF retrieval, a tiny stemmer, and `supported()`: the rule for when there's enough to answer rather than guess. |
+| `tests/` | Provenance, tamper detection, PII scrub, retrieval and the refusal rule. |
 
-What it must honour, already defined in Post 13:
-
-- DATA rules DA01, DA04, DA05 in `../twin-charter.md`
-- controls C08, C09, C16, C20 in `../twin_threat_model.py`
-- threats T16 (corpus poisoning) and T17 (indirect injection via a chunk)
+Honours DA01, DA04, DA05; controls C08, C09, C16, C20; threats T16, T17.

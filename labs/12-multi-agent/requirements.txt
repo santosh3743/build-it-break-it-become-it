@@ -1,0 +1,2 @@
+# Standard library only. Lab 12 loads Lab 06 (and Lab 01) from this repo.
+# pytest is optional: python tests/test_multi_agent.py runs without it.

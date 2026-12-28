@@ -203,13 +203,13 @@ def test_checklist_ranks_every_twin_control():
 # --------------------------------------------------------------------------- #
 # Definition of done, CI layout, demo
 # --------------------------------------------------------------------------- #
-def test_dod_prints_with_post13_items_done():
+def test_dod_every_item_is_checked_live_and_done():
+    # Post 13 shipped with only its own items checkable; Posts 14-18 each added
+    # live checks. A checklist item with no check would show as "open".
     results = dod.evaluate()
     for item, status in results:
-        if item.post == 13:
-            assert status == "done", item.text
-        else:
-            assert status == "open", item.text
+        assert item.check is not None, item.text
+        assert status == "done", (item.post, item.text, status)
     assert {i.post for i, _ in results} == {13, 14, 15, 16, 17, 18}
     out = dod.render(results)
     assert "Post 13" in out and "Post 18" in out and "[x]" in out

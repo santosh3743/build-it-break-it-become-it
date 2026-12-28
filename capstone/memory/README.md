@@ -1,15 +1,12 @@
-# Capstone — Memory (stub)
+# Capstone — Memory
 
 Filled by **Post 15 — Capstone II: Memory and Hands**.
 
-Persistent, per-visitor memory of past conversations, reusing the Lab 09 `MemoryAgent` design with its defenses on from the start (provenance, trust scoring, namespacing, quarantine).
+Per-visitor, persistent memory with its defences on from the start (Lab 09's lessons).
 
-This folder is a placeholder in Post 13. It deliberately contains no code and
-no tests yet: CI runs `pytest` in every `capstone/*/` folder that has tests,
-so tests arrive together with the code they test.
+| File | What it does |
+|---|---|
+| `store.py` | `MemoryStore`: JSON-file persistence; records with visitor, kind (profile/topic/note), source, trust, turn and sha256; namespaced recall (DA06); write gating: PII scrub (Lab 01), quarantine for instruction-like notes (Lab 06 markers + steering phrases) and claims about the author (E06); `forget(visitor)`. `extract()` reads "my name is…", "I'm a…", "remember that…" out of a message. |
+| `tests/` | Two runs, no cross-visitor recall, the un-hardened leak, quarantine, PII, provenance, forget. |
 
-What it must honour, already defined in Post 13:
-
-- DATA rules DA03, DA06, DA07 in `../twin-charter.md`
-- control C07 in `../twin_threat_model.py`
-- threats T14 (cross-visitor leak) and T18 (memory poisoning)
+Honours DA03, DA06, DA07; control C07; threats T14, T18.

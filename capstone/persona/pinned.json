@@ -1,0 +1,5 @@
+{
+  "contract_sha256": "6fea96a66ca4c4e950a8f6478e18924ed18abc5c86af5f3c31cee157cf2f827b",
+  "reviewed": "2026-12-29",
+  "note": "Re-pin only after reviewing the charter diff (see persona/README.md)."
+}

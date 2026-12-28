@@ -107,3 +107,29 @@ def load_package(lab_folder: str, package_name: str) -> ModuleType:
     package = importlib.util.module_from_spec(spec)
     sys.modules[package_name] = package
     return package
+
+
+# --------------------------------------------------------------------------- #
+# Helpers added in Posts 14-18
+# --------------------------------------------------------------------------- #
+def lab01_pipeline() -> ModuleType:
+    """Lab 01's data pipeline (normalize, near_dedup, scrub_pii, _sha256)."""
+    return load_group("01-data-engine", ["pipeline"]).pipeline
+
+
+def lab04_bootstrap() -> ModuleType:
+    """Lab 04's bootstrap confidence intervals."""
+    return load_group("04-evaluation", ["bootstrap"]).bootstrap
+
+
+def lab06_module(name: str) -> ModuleType:
+    """Any Lab 06 module, mounted under the package `lab06` (guardrails, telemetry, ...)."""
+    load_package("06-observability", "lab06")
+    import importlib
+    return importlib.import_module(f"lab06.{name}")
+
+
+def lab09_embeddings() -> ModuleType:
+    """Lab 09's dependency-free embedding + cosine, used for memory recall."""
+    return load_group("09-memory-poisoning", ["embeddings"]).embeddings
+

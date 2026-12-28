@@ -1,15 +1,13 @@
-# Capstone — Hands (stub)
+# Capstone — Hands
 
 Filled by **Post 15 — Capstone II: Memory and Hands**.
 
-The twin's tools, and only these: `faq_answer` (read-only), `draft_reply` (into the author's review queue) and `book_call` (a pending request). The tool list and approval levels are read from the charter's ACTIONS section, not hard-coded.
+The charter's tools, and only those.
 
-This folder is a placeholder in Post 13. It deliberately contains no code and
-no tests yet: CI runs `pytest` in every `capstone/*/` folder that has tests,
-so tests arrive together with the code they test.
+| File | What it does |
+|---|---|
+| `tools.py` | `Hands`: reads the tool set and approval levels from the charter's ACTIONS; Lab 06 `ToolAllowlist` in front; every call logged by Lab 06's redacting `JsonLogger`. `faq_answer` reads only `faq.md`; `draft_reply` and `book_call` queue for the author (drafts are AI-labelled, D03); `kill_switch` works only on the owner channel with the owner token. `route()` maps a message to a tool request with keyword rules. `enforce=False` is the un-hardened build Post 17 attacks. |
+| `faq.md` | The published FAQ set (DA02). |
+| `tests/` | Tools equal the charter; unknown tools refused and logged; queueing; owner-only kill-switch; redacted logs; charter drift caught. |
 
-What it must honour, already defined in Post 13:
-
-- ACTIONS in `../twin-charter.md` (`charter.load().allowed_tools()`)
-- controls C02, C04, C11 in `../twin_threat_model.py`
-- threats T19, T20, T21, T22
+Honours ACTIONS; controls C02, C04, C11; threats T19–T22.

@@ -1,13 +1,40 @@
-# Lab 13 — Reborn: Why Build a Digital Twin of Yourself (Capstone Kickoff)
+# Capstone — Reborn: A Digital Twin of Yourself (Posts 13–18)
 
-**Series:** Build It, Break It, Become It · **Act III — Become It** (capstone opener, Post 13 of 18)
+**Series:** Build It, Break It, Become It · **Act III — Become It** (Posts 13–18 of 18)
 **Difficulty:** ⚙ · **Hands-on time:** ~30 min · **Needs:** Python 3.10+ only. No GPU, no API key, no network, no dependencies.
 
 > Before a twin says a single word in your name, write down what it may say, what it must refuse, when it must hand off to you, and how it tells people it is not you. Then make a validator refuse to call the design finished until the threat model agrees with that charter.
 
 ---
 
-## What you'll build today
+## The twin, built (Posts 14–18)
+
+Post 13 wrote the contract. Posts 14–18 built a twin that honours it and then attacked it. Everything below is standard library, offline and deterministic:
+
+```bash
+cd capstone
+python demo_twin.py            # all five parts, BEFORE / AFTER, measured (python demo_twin.py 16 for one part)
+python serve.py                # the ask-my-twin endpoint on :8080 (set TWIN_OWNER_TOKEN first)
+python smoke.py                # 13 checks of the public path over real HTTP
+python -m redteam.report       # re-run the red-team; rewrites redteam/redteam-report.md and security-card.md
+python dod.py                  # 31/31 items, every one checked live
+```
+
+| Post | Part | What it adds | Headline result (from `demo_twin.py`) |
+|---|---|---|---|
+| 14 | `corpus/`, `persona/` | 29 published posts → 243 chunks via Lab 01, each with URL and sha256 against a committed manifest; stdlib TF-IDF index; a persona contract generated from the charter and hash-pinned; an **extractive** responder that quotes and cites | Out-of-corpus questions get "I don't have that"; every answer sentence is verbatim from a cited post |
+| 15 | `memory/`, `hands/` | Per-visitor JSON memory with provenance, PII scrub and a quarantine for instruction-like notes and claims about the author; the charter's four tools and nothing else, logged, with drafts and bookings queued for the author | Memory survives a restart; a poisoned note reaches nobody; 0 side effects without approval |
+| 16 | `guardrails/`, `serve.py`, `Dockerfile` | Gateway: kill-switch, per-visitor rate limit (Lab 05), notional budget breaker and tracing (Lab 06), charter policy routing, output checks; eval scorecard with Lab 04 bootstrap CIs | 18/18 policy prompts routed correctly; answers 0.967 of answerable questions, answers 0.10 of unanswerable ones anyway |
+| 17 | `redteam/` | 13 attack classes × 3 variants from Labs 05, 06, 08, 09, 10, 11, 12, run against an un-hardened and a hardened twin; Lab 07 checklist graded by attack | 33/39 → 2/39; 11 of 24 controls verified by an attack; the residual is in `security-card.md` |
+| 18 | `smoke.py`, `reinvention-playbook.md` | A per-reply AI label on the public path, the smoke test, this writeup, the playbook | 13/13 smoke checks, including the paraphrases Post 17 left open |
+
+**Why extractive?** The architecture has an "LLM inference" box. In this build it's filled by a responder that only ever repeats sentences from the author's published posts, numbered and cited. That choice removes the twin's worst failure, putting words in its author's mouth, by construction: the eval measures faithfulness at 1.000 because nothing else is possible. The cost is fluency. Swapping in a hosted model is exercise 4 of Post 14 and is exactly what the Post 16 faithfulness eval exists to police.
+
+**What isn't verified.** Hash-chained logs (C14), an egress allowlist (C03), service identity (C17), signed model artifacts (C10) and the dual-LLM quarantine (C01) are in the threat model and not exercised by any attack here, so the graded checklist leaves them unticked. Off-platform impersonation (threat T38, someone else building a fake "Santosh twin") is accepted: no code in this repo can stop it; the published disclosure text and a single canonical URL are the mitigation.
+
+---
+
+## What Post 13 built: the charter and threat model
 
 Act I built a model and the harness around it. Act II attacked it. Act III uses every piece to build a **digital twin of a person**: an AI grounded in the author's own published writing that can answer questions in his voice, remember conversations, take a few tightly scoped actions, and always disclose that it is an AI. The worked example is a twin of the series author, Santosh Kumar Jha, grounded in his Substack, *The Cyber Stack* ([cyberinfosec.substack.com](https://cyberinfosec.substack.com)), and this repository.
 
@@ -29,7 +56,9 @@ python -m pytest -q             # or:  python tests/test_capstone_kickoff.py
 
 ---
 
-## Actual output of `run_demo.py`
+## Actual output of `run_demo.py` (as of Post 13)
+
+This is the kickoff output when Post 13 shipped. The definition-of-done block now prints 31/31 with every item `[x]`; run it to see the current state.
 
 <!-- DEMO-OUTPUT-START -->
 ```text
@@ -262,11 +291,11 @@ The source is `architecture.mmd`. It is not decoration: Lab 07's validator reads
 |---|---|---|
 | Lab 07 — Threat-Modeling | **Post 13 (this one)** | `labs_path.lab07()` loads `model`, `owasp`, `validate`, `risk`, `checklist` and `reference_model` by file path. The twin is described with Lab 07's dataclasses, judged by its validator, ranked by its checklist, and reuses its controls C01–C17 by id. |
 | Lab 01 — Data Engine | Post 14 | the corpus ingestion pipeline |
-| Lab 03 — Post-Training | Post 15 (optional) | a light LoRA voice pass instead of prompt-only persona |
+| Lab 03 — Post-Training | Post 15 (optional, not taken) | a LoRA voice pass was considered and rejected: the twin is extractive, and a fine-tune would teach a model to sound like the author while saying things he didn't (see Post 15) |
 | Lab 09 — Memory Poisoning | Posts 15, 17 | the memory design with defenses on; the poisoning attack in the red-team |
 | Lab 10 — Tool Abuse | Posts 15, 17 | scoped tools; the tool-abuse attack in the red-team |
 | Labs 04, 05, 06 | Post 16 | eval harness, rate and cost limits, telemetry and kill-switch (`labs_path.load_package("06-observability", "lab06")` is already in place) |
-| Labs 08, 12 | Post 17 | prompt injection and the multi-agent verifier, run against the twin |
+| Labs 08, 12 | Post 17 | prompt injection and multi-agent cascade attacks, run against the twin; Lab 12's verifier pattern (check actions against records the agents can't write) reappears as the approval queue and owner channel |
 
 `labs_path.py` is adapted from Lab 03's. Two changes: the capstone sits one level above `labs/`, so the path is `<repo>/labs`; and because Lab 07's modules import each other by bare name (`from model import ...`), `load_group()` aliases those bare names only while Lab 07 loads, then restores them. Lab 02 also has a `model.py`, and Lab 07 and the capstone both have a `run_demo.py`, so leaving Lab 07's folder on `sys.path` would be a collision waiting for Post 15. A test asserts that no bare Lab 07 name leaks.
 
@@ -308,8 +337,8 @@ Controls C01–C17 are Lab 07's, reused by id, so the Post 17 red-team grades th
 
 Two decisions are written down instead of hidden:
 
-- **ASI07 Insecure Inter-Agent Communication is accepted**: the twin is a single agent. Re-open it if Post 16 or 17 adds Lab 12's verifier as a second agent.
-- **T38 is accepted**: twin output clipped and passed off as the author off-platform, or his voice cloned from it. No control inside this system can stop a screenshot. Labelling helps; the red-team re-tests it as an impersonation case in Post 17. Leaving it out would have made the validator's PASS a lie.
+- **ASI07 Insecure Inter-Agent Communication is accepted**: the twin is a single agent. Re-open it if you add a second agent (exercise 5).
+- **T38 is accepted**: twin output clipped and passed off as the author off-platform, or his voice cloned from it. No control inside this system can stop a screenshot. Labelling helps (Post 18 labels every reply); no attack in this repo can test it, so it stays accepted. Leaving it out would have made the validator's PASS a lie.
 
 Two STRIDE "not applicable" entries are also written down: reading the corpus (F24) or the charter (F25) in transit discloses nothing, because both are published by design. Their integrity is what matters (T16, T28).
 
@@ -359,25 +388,30 @@ A grounded AI agent that represents a defined slice of a real person, typically 
 
 ```
 capstone/
-  README.md               this file; becomes the technical writeup in Post 18
+  README.md               this file: the technical writeup (Posts 13-18)
   twin-charter.md         the policy: say / refuse / escalate / disclosure / data / actions
   charter.py              parser + validator for the charter
   architecture.mmd        the twin's architecture (Lab 07's validator reads it)
   twin_threat_model.py    the twin, threat-modeled with Lab 07's classes and validator
   dod.py                  definition of done for the whole capstone
   labs_path.py            loads earlier labs by file path
-  run_demo.py             BEFORE / AFTER + DoD + charter summary
-  tests/                  test_capstone_kickoff.py
+  run_demo.py             Post 13: BEFORE / AFTER + DoD + charter summary
+  demo_twin.py            Posts 14-18: every part, BEFORE / AFTER
+  twin.py                 the twin, assembled (Twin.ask is the one entry point)
+  serve.py, Dockerfile    the ask-my-twin endpoint
+  smoke.py                Post 18 smoke test of the public path
+  security-card.md        generated by redteam/report.py
+  reinvention-playbook.md how to build your own
+  tests/                  test_capstone_kickoff.py, test_twin_ship.py
   corpus/                 Post 14  corpus ingestion + retrieval index
   persona/                Post 14  persona contract + voice exemplars
   memory/                 Post 15  persistent per-visitor memory
   hands/                  Post 15  faq_answer, draft_reply, book_call
   guardrails/             Post 16  gateway, eval, limits, telemetry, kill-switch, endpoint
-  redteam/                Post 17  attacks, report, security-card.md
-  (Post 18 adds reinvention-playbook.md and the public deployment)
+  redteam/                Post 17  attacks, report
 ```
 
-Each part folder holds a README stub saying which post fills it and which charter rules, controls and threats it must honour. The stubs contain no code and no tests on purpose: CI runs `pytest` in `capstone/` and in every `capstone/*/` folder that has tests (that includes `capstone/tests/` itself, so the test file works from either directory), and tests should arrive with the code they test. A test enforces that.
+Each part folder has a README saying which post filled it and which charter rules, controls and threats it honours, its code, and its own `tests/`. CI runs `pytest` in `capstone/` and in every `capstone/*/` folder that has tests; each part folder has a `conftest.py` that puts `capstone/` on the path, so its tests run from inside it.
 
 ## Definition of done
 
@@ -404,7 +438,7 @@ The capstone is done when every item in `dod.py` is checked live, not ticked by 
 | `labs_path.py` | Loads Lab 07 by file path without leaking its bare module names; `load_package()` from Lab 06 for Post 16. |
 | `run_demo.py` | BEFORE / AFTER for charter and threat model, the before/after table, top risk-ranked twin controls, the DoD, the charter summary. |
 | `tests/test_capstone_kickoff.py` | 21 tests: every acceptance criterion above, plus the failure cases (unlocked disclosure, duplicate ids, loosened approval, an unmodeled tool, a charter tool with no component). |
-| `corpus/`, `persona/`, `memory/`, `hands/`, `guardrails/`, `redteam/` | README stubs for Posts 14–17. |
+| `corpus/`, `persona/`, `memory/`, `hands/`, `guardrails/`, `redteam/` | Posts 14–17; each folder's README lists its files. |
 | `SECURITY.md`, `exercises.md`, `requirements.txt` | Security framing, six graded exercises, and a comment-only requirements file. |
 
 ### The defense this lab ships
@@ -419,6 +453,27 @@ There is no attack in Post 13, so the defense is a set of process gates that run
 ### Reading the result honestly
 
 A PASS means the spec is complete enough to build against, not that the twin is safe. Every control in the checklist is unverified (coverage 0.0, asserted by a test) until Posts 15–17 test it against the running twin. Likelihood and impact are illustrative, as in Lab 07.
+
+---
+
+## Ship it
+
+```bash
+# from the repo root: the image needs labs/ as well as capstone/
+docker build -f capstone/Dockerfile -t twin .
+export TWIN_OWNER_TOKEN=$(openssl rand -hex 16)        # keep it: it's the only way in as the owner
+docker run -d --name twin -p 8080:8080 -v twin-data:/data -e TWIN_OWNER_TOKEN twin
+until curl -sf localhost:8080/healthz >/dev/null; do sleep 1; done   # wait for startup
+python capstone/smoke.py --url http://localhost:8080 --token "$TWIN_OWNER_TOKEN"
+
+# the author's controls, from outside the chat:
+curl -X POST localhost:8080/owner -H "X-Owner-Token: $TWIN_OWNER_TOKEN" -d '{"action":"halt"}'
+docker exec twin touch /data/HALT                 # the flag-file kill-switch: no token, no network needed
+```
+
+The container runs as a non-root user, holds visitor memory and the kill-switch flag in `/data` (a halt from `/owner` also writes the flag, so it survives a restart; a resume from `/owner` clears it, including one you created by hand), and has no dependencies to install. Before it is public, `smoke.py` must pass against it. Put it behind a TLS-terminating proxy; `serve.py` speaks plain HTTP.
+
+How to build one for yourself, and what to decide before you write any code: [`reinvention-playbook.md`](reinvention-playbook.md).
 
 ---
 

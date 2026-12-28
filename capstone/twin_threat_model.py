@@ -212,8 +212,8 @@ def build_controls() -> list:
 
 
 OWASP_ACCEPTED = {
-    "ASI07": "Single-agent twin: no inter-agent channel exists. Re-open if Post 16 "
-             "or Post 17 adds Lab 12's verifier as a second agent.",
+    "ASI07": "Single-agent twin: no inter-agent channel exists. Re-open if you add "
+             "a second agent (capstone exercise 5).",
 }
 
 # Published material is public by design, so reading it in transit discloses

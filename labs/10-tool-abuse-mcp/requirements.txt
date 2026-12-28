@@ -1,0 +1,2 @@
+# Standard library only. Lab 10 loads Labs 06 and 08 (and Lab 01) from this repo.
+# pytest is optional: python tests/test_tool_abuse.py runs without it.
